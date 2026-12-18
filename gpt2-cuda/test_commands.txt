@@ -1,0 +1,3 @@
+
+nvcc -O3 -std=c++17 -arch=sm_89 -Iinclude src/kernels/embedding.cu src/kernels/layernorm.cu tests/test_kernels.cu -o build/test_kernels.exe
+.\build\test_kernels.exe --weights data/weights/gpt2_124M.bin --ref-dir data/reference

@@ -6,7 +6,8 @@ from transformers import GPT2LMHeadModel
 
 
 MODEL_NAME = "openai-community/gpt2"
-OUTPUT_DIR = "data/weights"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "weights")
 WEIGHTS_FILE = "gpt2_124M.bin"
 METADATA_FILE = "metadata.json"
 
