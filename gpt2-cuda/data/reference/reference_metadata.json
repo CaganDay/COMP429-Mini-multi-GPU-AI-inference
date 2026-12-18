@@ -1,0 +1,888 @@
+{
+    "model_name": "openai-community/gpt2",
+    "prompt": "The future of artificial intelligence is",
+    "generated_text": "The future of artificial intelligence is uncertain.\n\n\"We're not sure what the future will look like,\" said Dr. Michael",
+    "prompt_token_ids": [
+        464,
+        2003,
+        286,
+        11666,
+        4430,
+        318
+    ],
+    "new_token_ids": [
+        8627,
+        13,
+        198,
+        198,
+        1,
+        1135,
+        821,
+        407,
+        1654,
+        644,
+        262,
+        2003,
+        481,
+        804,
+        588,
+        553,
+        531,
+        1583,
+        13,
+        3899
+    ],
+    "generated_token_ids": [
+        464,
+        2003,
+        286,
+        11666,
+        4430,
+        318,
+        8627,
+        13,
+        198,
+        198,
+        1,
+        1135,
+        821,
+        407,
+        1654,
+        644,
+        262,
+        2003,
+        481,
+        804,
+        588,
+        553,
+        531,
+        1583,
+        13,
+        3899
+    ],
+    "config": {
+        "vocab_size": 50257,
+        "n_positions": 1024,
+        "n_embd": 768,
+        "n_layer": 12,
+        "n_head": 12,
+        "layer_norm_epsilon": 1e-05
+    },
+    "prefill": {
+        "B": 1,
+        "S": 6,
+        "start_pos": 0
+    },
+    "decode0": {
+        "B": 1,
+        "S": 1,
+        "start_pos": 6,
+        "token_id": 8627
+    },
+    "files": {
+        "prompt_tokens": {
+            "file": "prompt_tokens.bin",
+            "shape": [
+                6
+            ],
+            "dtype": "int32",
+            "num_elements": 6,
+            "size_bytes": 24
+        },
+        "prefill_emb": {
+            "file": "prefill_emb.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h0_ln1": {
+            "file": "prefill_h0_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h0_attn": {
+            "file": "prefill_h0_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h0_ln2": {
+            "file": "prefill_h0_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h0_mlp": {
+            "file": "prefill_h0_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h0_out": {
+            "file": "prefill_h0_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h1_ln1": {
+            "file": "prefill_h1_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h1_attn": {
+            "file": "prefill_h1_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h1_ln2": {
+            "file": "prefill_h1_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h1_mlp": {
+            "file": "prefill_h1_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h1_out": {
+            "file": "prefill_h1_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h2_ln1": {
+            "file": "prefill_h2_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h2_attn": {
+            "file": "prefill_h2_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h2_ln2": {
+            "file": "prefill_h2_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h2_mlp": {
+            "file": "prefill_h2_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h2_out": {
+            "file": "prefill_h2_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h3_ln1": {
+            "file": "prefill_h3_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h3_attn": {
+            "file": "prefill_h3_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h3_ln2": {
+            "file": "prefill_h3_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h3_mlp": {
+            "file": "prefill_h3_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h3_out": {
+            "file": "prefill_h3_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h4_ln1": {
+            "file": "prefill_h4_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h4_attn": {
+            "file": "prefill_h4_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h4_ln2": {
+            "file": "prefill_h4_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h4_mlp": {
+            "file": "prefill_h4_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h4_out": {
+            "file": "prefill_h4_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h5_ln1": {
+            "file": "prefill_h5_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h5_attn": {
+            "file": "prefill_h5_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h5_ln2": {
+            "file": "prefill_h5_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h5_mlp": {
+            "file": "prefill_h5_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h5_out": {
+            "file": "prefill_h5_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h6_ln1": {
+            "file": "prefill_h6_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h6_attn": {
+            "file": "prefill_h6_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h6_ln2": {
+            "file": "prefill_h6_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h6_mlp": {
+            "file": "prefill_h6_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h6_out": {
+            "file": "prefill_h6_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h7_ln1": {
+            "file": "prefill_h7_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h7_attn": {
+            "file": "prefill_h7_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h7_ln2": {
+            "file": "prefill_h7_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h7_mlp": {
+            "file": "prefill_h7_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h7_out": {
+            "file": "prefill_h7_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h8_ln1": {
+            "file": "prefill_h8_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h8_attn": {
+            "file": "prefill_h8_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h8_ln2": {
+            "file": "prefill_h8_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h8_mlp": {
+            "file": "prefill_h8_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h8_out": {
+            "file": "prefill_h8_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h9_ln1": {
+            "file": "prefill_h9_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h9_attn": {
+            "file": "prefill_h9_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h9_ln2": {
+            "file": "prefill_h9_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h9_mlp": {
+            "file": "prefill_h9_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h9_out": {
+            "file": "prefill_h9_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h10_ln1": {
+            "file": "prefill_h10_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h10_attn": {
+            "file": "prefill_h10_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h10_ln2": {
+            "file": "prefill_h10_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h10_mlp": {
+            "file": "prefill_h10_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h10_out": {
+            "file": "prefill_h10_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h11_ln1": {
+            "file": "prefill_h11_ln1.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h11_attn": {
+            "file": "prefill_h11_attn.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h11_ln2": {
+            "file": "prefill_h11_ln2.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h11_mlp": {
+            "file": "prefill_h11_mlp.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_h11_out": {
+            "file": "prefill_h11_out.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_ln_f": {
+            "file": "prefill_ln_f.bin",
+            "shape": [
+                1,
+                6,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 4608,
+            "size_bytes": 18432
+        },
+        "prefill_last_logits": {
+            "file": "prefill_last_logits.bin",
+            "shape": [
+                50257
+            ],
+            "dtype": "float32",
+            "num_elements": 50257,
+            "size_bytes": 201028
+        },
+        "decode0_token": {
+            "file": "decode0_token.bin",
+            "shape": [
+                1
+            ],
+            "dtype": "int32",
+            "num_elements": 1,
+            "size_bytes": 4
+        },
+        "decode0_emb": {
+            "file": "decode0_emb.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_h0_ln1": {
+            "file": "decode0_h0_ln1.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_h0_attn": {
+            "file": "decode0_h0_attn.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_h0_ln2": {
+            "file": "decode0_h0_ln2.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_h0_mlp": {
+            "file": "decode0_h0_mlp.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_h0_out": {
+            "file": "decode0_h0_out.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_ln_f": {
+            "file": "decode0_ln_f.bin",
+            "shape": [
+                1,
+                1,
+                768
+            ],
+            "dtype": "float32",
+            "num_elements": 768,
+            "size_bytes": 3072
+        },
+        "decode0_logits": {
+            "file": "decode0_logits.bin",
+            "shape": [
+                50257
+            ],
+            "dtype": "float32",
+            "num_elements": 50257,
+            "size_bytes": 201028
+        },
+        "generated_tokens": {
+            "file": "generated_tokens.bin",
+            "shape": [
+                26
+            ],
+            "dtype": "int32",
+            "num_elements": 26,
+            "size_bytes": 104
+        }
+    }
+}
