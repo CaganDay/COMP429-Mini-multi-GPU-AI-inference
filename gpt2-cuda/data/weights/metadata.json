@@ -1,0 +1,1532 @@
+[
+    {
+        "name": "wte.weight",
+        "shape": [
+            50257,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 0,
+        "num_elements": 38597376,
+        "size_bytes": 154389504
+    },
+    {
+        "name": "wpe.weight",
+        "shape": [
+            1024,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 154389504,
+        "num_elements": 786432,
+        "size_bytes": 3145728
+    },
+    {
+        "name": "h.0.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 157535232,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.0.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 157538304,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.0.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 157541376,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.0.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 164619264,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.0.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 164628480,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.0.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 166987776,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.0.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 166990848,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.0.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 166993920,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.0.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 166996992,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.0.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 176434176,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.0.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 176446464,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.0.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 185883648,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 185886720,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 185889792,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 185892864,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.1.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 192970752,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.1.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 192979968,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.1.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 195339264,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 195342336,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 195345408,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.1.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 195348480,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.1.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 204785664,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.1.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 204797952,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.1.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 214235136,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 214238208,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 214241280,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 214244352,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.2.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 221322240,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.2.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 221331456,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.2.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 223690752,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 223693824,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 223696896,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.2.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 223699968,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.2.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 233137152,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.2.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 233149440,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.2.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 242586624,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 242589696,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 242592768,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 242595840,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.3.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 249673728,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.3.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 249682944,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.3.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 252042240,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 252045312,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 252048384,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.3.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 252051456,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.3.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 261488640,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.3.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 261500928,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.3.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 270938112,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 270941184,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 270944256,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 270947328,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.4.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 278025216,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.4.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 278034432,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.4.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 280393728,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 280396800,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 280399872,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.4.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 280402944,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.4.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 289840128,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.4.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 289852416,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.4.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 299289600,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 299292672,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 299295744,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 299298816,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.5.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 306376704,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.5.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 306385920,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.5.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 308745216,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 308748288,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 308751360,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.5.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 308754432,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.5.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 318191616,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.5.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 318203904,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.5.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 327641088,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 327644160,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 327647232,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 327650304,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.6.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 334728192,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.6.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 334737408,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.6.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 337096704,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 337099776,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 337102848,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.6.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 337105920,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.6.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 346543104,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.6.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 346555392,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.6.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 355992576,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 355995648,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 355998720,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 356001792,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.7.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 363079680,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.7.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 363088896,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.7.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 365448192,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 365451264,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 365454336,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.7.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 365457408,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.7.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 374894592,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.7.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 374906880,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.7.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 384344064,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 384347136,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 384350208,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 384353280,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.8.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 391431168,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.8.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 391440384,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.8.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 393799680,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 393802752,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 393805824,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.8.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 393808896,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.8.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 403246080,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.8.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 403258368,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.8.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 412695552,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 412698624,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 412701696,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 412704768,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.9.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 419782656,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.9.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 419791872,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.9.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 422151168,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 422154240,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 422157312,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.9.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 422160384,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.9.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 431597568,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.9.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 431609856,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.9.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 441047040,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 441050112,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 441053184,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 441056256,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.10.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 448134144,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.10.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 448143360,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.10.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 450502656,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 450505728,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 450508800,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.10.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 450511872,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.10.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 459949056,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.10.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 459961344,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.10.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 469398528,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.ln_1.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 469401600,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.ln_1.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 469404672,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.attn.c_attn.weight",
+        "shape": [
+            768,
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 469407744,
+        "num_elements": 1769472,
+        "size_bytes": 7077888
+    },
+    {
+        "name": "h.11.attn.c_attn.bias",
+        "shape": [
+            2304
+        ],
+        "dtype": "float32",
+        "offset": 476485632,
+        "num_elements": 2304,
+        "size_bytes": 9216
+    },
+    {
+        "name": "h.11.attn.c_proj.weight",
+        "shape": [
+            768,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 476494848,
+        "num_elements": 589824,
+        "size_bytes": 2359296
+    },
+    {
+        "name": "h.11.attn.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 478854144,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.ln_2.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 478857216,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.ln_2.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 478860288,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "h.11.mlp.c_fc.weight",
+        "shape": [
+            768,
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 478863360,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.11.mlp.c_fc.bias",
+        "shape": [
+            3072
+        ],
+        "dtype": "float32",
+        "offset": 488300544,
+        "num_elements": 3072,
+        "size_bytes": 12288
+    },
+    {
+        "name": "h.11.mlp.c_proj.weight",
+        "shape": [
+            3072,
+            768
+        ],
+        "dtype": "float32",
+        "offset": 488312832,
+        "num_elements": 2359296,
+        "size_bytes": 9437184
+    },
+    {
+        "name": "h.11.mlp.c_proj.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 497750016,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "ln_f.weight",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 497753088,
+        "num_elements": 768,
+        "size_bytes": 3072
+    },
+    {
+        "name": "ln_f.bias",
+        "shape": [
+            768
+        ],
+        "dtype": "float32",
+        "offset": 497756160,
+        "num_elements": 768,
+        "size_bytes": 3072
+    }
+]
