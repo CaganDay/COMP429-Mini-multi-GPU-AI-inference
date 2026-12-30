@@ -2,6 +2,7 @@ NVCC     ?= nvcc
 ARCH     ?= native
 CXXFLAGS ?= -O3 -std=c++17
 INCLUDES  = -Iinclude
+LDFLAGS  ?= -lcublas
 
 BUILD_DIR = build
 
@@ -9,21 +10,36 @@ HEADERS = \
 	include/cuda_utils.cuh \
 	include/kernels.cuh \
 	include/kernels.h \
-	include/sampling.h
+	include/sampling.h \
+	include/gpt2.cuh
 
 KERNEL_SRCS = \
 	src/kernels/embedding.cu \
 	src/kernels/layernorm.cu \
 	src/kernels/gelu.cu \
 	src/kernels/softmax.cu \
-	src/kernels/sampling.cu
+	src/kernels/sampling.cu \
+	src/kernels/ops.cu
 
-.PHONY: all test_kernels test_sampling run_tests clean
+MODEL_SRCS = \
+	src/gpt2.cu
 
-all: test_kernels test_sampling
+.PHONY: all gpt2 run test_kernels test_sampling run_tests clean
+
+all: gpt2
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
+
+$(BUILD_DIR)/gpt2: $(KERNEL_SRCS) $(MODEL_SRCS) src/main.cu $(HEADERS) | $(BUILD_DIR)
+	$(NVCC) $(CXXFLAGS) -arch=$(ARCH) $(INCLUDES) \
+		$(KERNEL_SRCS) $(MODEL_SRCS) src/main.cu \
+		$(LDFLAGS) -o $@
+
+gpt2: $(BUILD_DIR)/gpt2
+
+run: gpt2
+	./$(BUILD_DIR)/gpt2
 
 $(BUILD_DIR)/test_kernels: $(KERNEL_SRCS) tests/test_kernels.cu $(HEADERS) | $(BUILD_DIR)
 	$(NVCC) $(CXXFLAGS) -arch=$(ARCH) $(INCLUDES) \

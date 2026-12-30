@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cuda_runtime.h>
+#include <cublas_v2.h>
 #include <cstdio>
 #include <cstdlib>
 
@@ -22,6 +23,16 @@
             std::fprintf(stderr, "CUDA kernel launch error at %s:%d: %s (%d)\n", \
                          __FILE__, __LINE__, cudaGetErrorString(err__),        \
                          static_cast<int>(err__));                             \
+            std::exit(EXIT_FAILURE);                                           \
+        }                                                                      \
+    } while (0)
+
+#define CUBLAS_CHECK(call)                                                     \
+    do {                                                                       \
+        cublasStatus_t status__ = (call);                                      \
+        if (status__ != CUBLAS_STATUS_SUCCESS) {                               \
+            std::fprintf(stderr, "cuBLAS error at %s:%d: status %d\n",         \
+                         __FILE__, __LINE__, static_cast<int>(status__));      \
             std::exit(EXIT_FAILURE);                                           \
         }                                                                      \
     } while (0)
