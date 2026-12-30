@@ -11,7 +11,8 @@ HEADERS = \
 	include/kernels.cuh \
 	include/kernels.h \
 	include/sampling.h \
-	include/gpt2.cuh
+	include/gpt2.cuh \
+	include/tp_runtime.cuh
 
 KERNEL_SRCS = \
 	src/kernels/embedding.cu \
@@ -24,7 +25,7 @@ KERNEL_SRCS = \
 MODEL_SRCS = \
 	src/gpt2.cu
 
-.PHONY: all gpt2 run test_kernels test_sampling run_tests clean
+.PHONY: all gpt2 run test_kernels test_sampling test_nccl run_tests clean
 
 all: gpt2
 
@@ -51,9 +52,16 @@ $(BUILD_DIR)/test_sampling: $(KERNEL_SRCS) tests/test_sampling.cu $(HEADERS) | $
 		$(KERNEL_SRCS) tests/test_sampling.cu \
 		-o $@
 
+$(BUILD_DIR)/test_nccl: tests/test_nccl.cu include/cuda_utils.cuh include/tp_runtime.cuh | $(BUILD_DIR)
+	$(NVCC) $(CXXFLAGS) -arch=$(ARCH) $(INCLUDES) \
+		tests/test_nccl.cu \
+		$(LDFLAGS) -o $@
+
 test_kernels: $(BUILD_DIR)/test_kernels
 
 test_sampling: $(BUILD_DIR)/test_sampling
+
+test_nccl: $(BUILD_DIR)/test_nccl
 
 run_tests: test_kernels test_sampling
 	./$(BUILD_DIR)/test_kernels
