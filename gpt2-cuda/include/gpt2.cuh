@@ -2,6 +2,8 @@
 
 #include <cublas_v2.h>
 #include <cuda_runtime.h>
+#include <nccl.h>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -15,6 +17,45 @@ struct GPT2Config {
 
     int head_dim() const { return n_embd / n_head; }
     int ff_dim() const { return 4 * n_embd; }
+};
+
+struct TPConfig {
+    int rank = 0;
+    int world_size = 1;
+    ncclComm_t comm = nullptr;  // Non-owning handle managed by caller
+
+    bool is_distributed() const { return world_size > 1; }
+
+    int local_heads(const GPT2Config& cfg) const { return cfg.n_head / world_size; }
+    int local_embd(const GPT2Config& cfg) const { return cfg.n_embd / world_size; }
+    int local_ff(const GPT2Config& cfg) const { return cfg.ff_dim() / world_size; }
+
+    void validate(const GPT2Config& cfg) const {
+        if (world_size <= 0) {
+            throw std::invalid_argument("TPConfig: world_size must be >= 1");
+        }
+        if (rank < 0 || rank >= world_size) {
+            throw std::invalid_argument("TPConfig: rank must be in [0, world_size)");
+        }
+        if (cfg.n_head % world_size != 0) {
+            throw std::invalid_argument(
+                "TPConfig: n_head (" + std::to_string(cfg.n_head) +
+                ") must be divisible by world_size (" + std::to_string(world_size) + ")"
+            );
+        }
+        if (cfg.n_embd % world_size != 0) {
+            throw std::invalid_argument(
+                "TPConfig: n_embd (" + std::to_string(cfg.n_embd) +
+                ") must be divisible by world_size (" + std::to_string(world_size) + ")"
+            );
+        }
+        if (cfg.ff_dim() % world_size != 0) {
+            throw std::invalid_argument(
+                "TPConfig: ff_dim (" + std::to_string(cfg.ff_dim()) +
+                ") must be divisible by world_size (" + std::to_string(world_size) + ")"
+            );
+        }
+    }
 };
 
 struct LayerWeights {
@@ -77,7 +118,8 @@ public:
     void init(const std::string& weights_path,
               int max_batch_size = 1,
               int max_seq_len = 1024,
-              const GPT2Config& config = GPT2Config{});
+              const GPT2Config& config = GPT2Config{},
+              const TPConfig& tp = TPConfig{});
 
     // Full forward pass without KV cache.
     // d_tokens: [B, S] int32 on device
@@ -103,6 +145,10 @@ public:
                                      cudaStream_t stream = 0);
 
     const GPT2Config& config() const { return cfg_; }
+    const TPConfig& tp_config() const { return tp_; }
+    int local_heads() const { return tp_.local_heads(cfg_); }
+    int local_embd() const { return tp_.local_embd(cfg_); }
+    int local_ff() const { return tp_.local_ff(cfg_); }
     const float* last_logits_device() const { return ws_.logits; }
     const float* ln_f_out_device() const { return ws_.ln_out; }
 
@@ -115,6 +161,7 @@ private:
     void linear(float* Y, const float* X, const float* W, int M, int K, int N);
 
     GPT2Config cfg_{};
+    TPConfig tp_{};
     GPT2Weights weights_{};
     GPT2Workspace ws_{};
     cublasHandle_t cublas_ = nullptr;

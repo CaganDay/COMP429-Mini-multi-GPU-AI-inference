@@ -2,7 +2,7 @@ NVCC     ?= nvcc
 ARCH     ?= native
 CXXFLAGS ?= -O3 -std=c++17
 INCLUDES  = -Iinclude
-LDFLAGS  ?= -lcublas
+LDFLAGS  ?= -lcublas -lnccl -Xcompiler -pthread
 
 BUILD_DIR = build
 

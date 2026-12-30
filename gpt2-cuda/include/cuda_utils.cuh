@@ -2,6 +2,7 @@
 
 #include <cuda_runtime.h>
 #include <cublas_v2.h>
+#include <nccl.h>
 #include <cstdio>
 #include <cstdlib>
 
@@ -33,6 +34,17 @@
         if (status__ != CUBLAS_STATUS_SUCCESS) {                               \
             std::fprintf(stderr, "cuBLAS error at %s:%d: status %d\n",         \
                          __FILE__, __LINE__, static_cast<int>(status__));      \
+            std::exit(EXIT_FAILURE);                                           \
+        }                                                                      \
+    } while (0)
+
+#define NCCL_CHECK(call)                                                       \
+    do {                                                                       \
+        ncclResult_t res__ = (call);                                           \
+        if (res__ != ncclSuccess) {                                            \
+            std::fprintf(stderr, "NCCL error at %s:%d: %s (%d)\n",             \
+                         __FILE__, __LINE__, ncclGetErrorString(res__),        \
+                         static_cast<int>(res__));                             \
             std::exit(EXIT_FAILURE);                                           \
         }                                                                      \
     } while (0)

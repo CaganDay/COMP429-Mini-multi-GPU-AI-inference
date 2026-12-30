@@ -46,9 +46,12 @@ void GPT2Model::free_all() {
 void GPT2Model::init(const std::string& weights_path,
                      int max_batch_size,
                      int max_seq_len,
-                     const GPT2Config& config) {
+                     const GPT2Config& config,
+                     const TPConfig& tp) {
     free_all();
     cfg_ = config;
+    tp_ = tp;
+    tp_.validate(cfg_);
     if (max_seq_len > cfg_.max_seq_len) {
         max_seq_len = cfg_.max_seq_len;
     }
