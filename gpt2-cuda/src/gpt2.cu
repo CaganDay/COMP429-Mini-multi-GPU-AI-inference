@@ -6,9 +6,192 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <stdexcept>
 #include <vector>
+
+size_t gpt2_full_weight_floats(const GPT2Config& cfg) {
+    const size_t V = cfg.vocab_size;
+    const size_t MaxS = cfg.max_seq_len;
+    const size_t C = cfg.n_embd;
+    const size_t FF = cfg.ff_dim();
+    const size_t L = cfg.n_layer;
+
+    size_t total = 0;
+    total += V * C;     // wte
+    total += MaxS * C;  // wpe
+    for (size_t i = 0; i < L; ++i) {
+        total += C + C;                   // ln_1 w, b
+        total += C * (3 * C) + 3 * C;     // c_attn w, b
+        total += C * C + C;               // c_proj w, b
+        total += C + C;                   // ln_2 w, b
+        total += C * FF + FF;             // mlp.c_fc w, b
+        total += FF * C + C;              // mlp.c_proj w, b
+    }
+    total += C + C;  // ln_f w, b
+    return total;
+}
+
+size_t gpt2_sharded_weight_floats(const GPT2Config& cfg, int world_size) {
+    TPConfig check_tp{};
+    check_tp.rank = 0;
+    check_tp.world_size = world_size;
+    check_tp.validate(cfg);
+
+    const size_t V = cfg.vocab_size;
+    const size_t MaxS = cfg.max_seq_len;
+    const size_t C = cfg.n_embd;
+    const size_t C_local = static_cast<size_t>(check_tp.local_embd(cfg));
+    const size_t FF_local = static_cast<size_t>(check_tp.local_ff(cfg));
+    const size_t L = cfg.n_layer;
+
+    size_t total = 0;
+    total += V * C;     // wte (replicated)
+    total += MaxS * C;  // wpe (replicated)
+    for (size_t i = 0; i < L; ++i) {
+        total += C + C;                         // ln_1 w, b (replicated)
+        total += C * (3 * C_local) + 3 * C_local; // c_attn w, b (col-sharded)
+        total += C_local * C + C;               // c_proj w (row-sharded), b (replicated)
+        total += C + C;                         // ln_2 w, b (replicated)
+        total += C * FF_local + FF_local;       // mlp.c_fc w, b (col-sharded)
+        total += FF_local * C + C;              // mlp.c_proj w (row-sharded), b (replicated)
+    }
+    total += C + C;  // ln_f w, b (replicated)
+    return total;
+}
+
+std::vector<float> gpt2_read_weights_file(const std::string& weights_path,
+                                          const GPT2Config& cfg) {
+    const size_t expected_floats = gpt2_full_weight_floats(cfg);
+    const size_t expected_bytes = expected_floats * sizeof(float);
+
+    std::ifstream file(weights_path, std::ios::binary | std::ios::ate);
+    if (!file) {
+        throw std::runtime_error("Failed to open weights file: " + weights_path);
+    }
+    const size_t file_bytes = static_cast<size_t>(file.tellg());
+    if (file_bytes != expected_bytes) {
+        throw std::runtime_error(
+            "Weights file size mismatch: got " + std::to_string(file_bytes) +
+            " bytes, expected " + std::to_string(expected_bytes) + " bytes"
+        );
+    }
+    file.seekg(0, std::ios::beg);
+
+    std::vector<float> host_buf(expected_floats);
+    if (!file.read(reinterpret_cast<char*>(host_buf.data()), expected_bytes)) {
+        throw std::runtime_error("Failed to read weights file: " + weights_path);
+    }
+    return host_buf;
+}
+
+std::vector<float> gpt2_shard_weights_host(const std::vector<float>& full_weights,
+                                           const GPT2Config& cfg,
+                                           int rank,
+                                           int world_size) {
+    TPConfig tp{};
+    tp.rank = rank;
+    tp.world_size = world_size;
+    tp.validate(cfg);
+
+    const size_t expected_full = gpt2_full_weight_floats(cfg);
+    if (full_weights.size() != expected_full) {
+        throw std::invalid_argument(
+            "gpt2_shard_weights_host: full_weights size mismatch: got " +
+            std::to_string(full_weights.size()) + ", expected " +
+            std::to_string(expected_full)
+        );
+    }
+
+    const size_t V = cfg.vocab_size;
+    const size_t MaxS = cfg.max_seq_len;
+    const size_t C = cfg.n_embd;
+    const size_t FF = cfg.ff_dim();
+    const size_t L = cfg.n_layer;
+    const size_t C_local = static_cast<size_t>(tp.local_embd(cfg));
+    const size_t FF_local = static_cast<size_t>(tp.local_ff(cfg));
+    const size_t r = static_cast<size_t>(rank);
+
+    std::vector<float> shard(gpt2_sharded_weight_floats(cfg, world_size));
+
+    const float* src = full_weights.data();
+    float* dst = shard.data();
+
+    auto copy_full = [&](size_t count) {
+        std::memcpy(dst, src, count * sizeof(float));
+        src += count;
+        dst += count;
+    };
+
+    // Replicated wte [V, C] and wpe [MaxS, C]
+    copy_full(V * C);
+    copy_full(MaxS * C);
+
+    for (size_t i = 0; i < L; ++i) {
+        // ln_1 w [C], b [C] (replicated)
+        copy_full(C);
+        copy_full(C);
+
+        // c_attn_w [C, 3*C] -> [C, 3*C_local] (column-sharded Q, K, V)
+        for (size_t row = 0; row < C; ++row) {
+            const float* src_row = src + row * (3 * C);
+            float* dst_row = dst + row * (3 * C_local);
+            std::memcpy(dst_row,               src_row + r * C_local,         C_local * sizeof(float));
+            std::memcpy(dst_row + C_local,     src_row + C + r * C_local,     C_local * sizeof(float));
+            std::memcpy(dst_row + 2 * C_local, src_row + 2 * C + r * C_local, C_local * sizeof(float));
+        }
+        src += C * (3 * C);
+        dst += C * (3 * C_local);
+
+        // c_attn_b [3*C] -> [3*C_local] (column-sharded Q, K, V)
+        std::memcpy(dst,               src + r * C_local,         C_local * sizeof(float));
+        std::memcpy(dst + C_local,     src + C + r * C_local,     C_local * sizeof(float));
+        std::memcpy(dst + 2 * C_local, src + 2 * C + r * C_local, C_local * sizeof(float));
+        src += 3 * C;
+        dst += 3 * C_local;
+
+        // c_proj_w [C, C] -> [C_local, C] (row-sharded)
+        std::memcpy(dst, src + (r * C_local) * C, (C_local * C) * sizeof(float));
+        src += C * C;
+        dst += C_local * C;
+
+        // c_proj_b [C] (replicated)
+        copy_full(C);
+
+        // ln_2 w [C], b [C] (replicated)
+        copy_full(C);
+        copy_full(C);
+
+        // mlp_fc_w [C, FF] -> [C, FF_local] (column-sharded)
+        for (size_t row = 0; row < C; ++row) {
+            std::memcpy(dst + row * FF_local,
+                        src + row * FF + r * FF_local,
+                        FF_local * sizeof(float));
+        }
+        src += C * FF;
+        dst += C * FF_local;
+
+        // mlp_fc_b [FF] -> [FF_local] (column-sharded)
+        std::memcpy(dst, src + r * FF_local, FF_local * sizeof(float));
+        src += FF;
+        dst += FF_local;
+
+        // mlp_proj_w [FF, C] -> [FF_local, C] (row-sharded)
+        std::memcpy(dst, src + (r * FF_local) * C, (FF_local * C) * sizeof(float));
+        src += FF * C;
+        dst += FF_local * C;
+
+        // mlp_proj_b [C] (replicated)
+        copy_full(C);
+    }
+
+    // ln_f w [C], b [C] (replicated)
+    copy_full(C);
+    copy_full(C);
+
+    return shard;
+}
 
 GPT2Model::~GPT2Model() {
     free_all();
@@ -48,6 +231,15 @@ void GPT2Model::init(const std::string& weights_path,
                      int max_seq_len,
                      const GPT2Config& config,
                      const TPConfig& tp) {
+    auto host_full_weights = gpt2_read_weights_file(weights_path, config);
+    init_from_host(host_full_weights, max_batch_size, max_seq_len, config, tp);
+}
+
+void GPT2Model::init_from_host(const std::vector<float>& host_full_weights,
+                               int max_batch_size,
+                               int max_seq_len,
+                               const GPT2Config& config,
+                               const TPConfig& tp) {
     free_all();
     cfg_ = config;
     tp_ = tp;
@@ -56,54 +248,27 @@ void GPT2Model::init(const std::string& weights_path,
         max_seq_len = cfg_.max_seq_len;
     }
     CUBLAS_CHECK(cublasCreate(&cublas_));
-    load_weights(weights_path);
+    load_weights(host_full_weights);
     allocate_workspace(max_batch_size, max_seq_len);
 }
 
-void GPT2Model::load_weights(const std::string& weights_path) {
+void GPT2Model::load_weights(const std::vector<float>& host_full_weights) {
     const size_t V = cfg_.vocab_size;
     const size_t MaxS = cfg_.max_seq_len;
     const size_t C = cfg_.n_embd;
-    const size_t FF = cfg_.ff_dim();
+    const size_t C_local = static_cast<size_t>(local_embd());
+    const size_t FF_local = static_cast<size_t>(local_ff());
     const size_t L = cfg_.n_layer;
 
-    size_t expected_floats = 0;
-    expected_floats += V * C;     // wte
-    expected_floats += MaxS * C;  // wpe
-    for (size_t i = 0; i < L; ++i) {
-        expected_floats += C + C;             // ln_1 w, b
-        expected_floats += C * (3 * C) + 3 * C; // c_attn w, b
-        expected_floats += C * C + C;         // c_proj w, b
-        expected_floats += C + C;             // ln_2 w, b
-        expected_floats += C * FF + FF;       // mlp.c_fc w, b
-        expected_floats += FF * C + C;        // mlp.c_proj w, b
-    }
-    expected_floats += C + C;  // ln_f w, b
+    std::vector<float> shard_buf = gpt2_shard_weights_host(
+        host_full_weights, cfg_, tp_.rank, tp_.world_size
+    );
+    const size_t shard_bytes = shard_buf.size() * sizeof(float);
 
-    const size_t expected_bytes = expected_floats * sizeof(float);
-
-    std::ifstream file(weights_path, std::ios::binary | std::ios::ate);
-    if (!file) {
-        throw std::runtime_error("Failed to open weights file: " + weights_path);
-    }
-    const size_t file_bytes = static_cast<size_t>(file.tellg());
-    if (file_bytes != expected_bytes) {
-        throw std::runtime_error(
-            "Weights file size mismatch: got " + std::to_string(file_bytes) +
-            " bytes, expected " + std::to_string(expected_bytes) + " bytes"
-        );
-    }
-    file.seekg(0, std::ios::beg);
-
-    std::vector<float> host_buf(expected_floats);
-    if (!file.read(reinterpret_cast<char*>(host_buf.data()), expected_bytes)) {
-        throw std::runtime_error("Failed to read weights file: " + weights_path);
-    }
-
-    weights_.total_floats = expected_floats;
-    CUDA_CHECK(cudaMalloc(&weights_.raw_buffer, expected_bytes));
-    CUDA_CHECK(cudaMemcpy(weights_.raw_buffer, host_buf.data(),
-                          expected_bytes, cudaMemcpyHostToDevice));
+    weights_.total_floats = shard_buf.size();
+    CUDA_CHECK(cudaMalloc(&weights_.raw_buffer, shard_bytes));
+    CUDA_CHECK(cudaMemcpy(weights_.raw_buffer, shard_buf.data(),
+                          shard_bytes, cudaMemcpyHostToDevice));
 
     float* ptr = weights_.raw_buffer;
     auto advance = [&ptr](size_t count) -> float* {
@@ -119,15 +284,15 @@ void GPT2Model::load_weights(const std::string& weights_path) {
         auto& lw = weights_.layers[i];
         lw.ln_1_w     = advance(C);
         lw.ln_1_b     = advance(C);
-        lw.c_attn_w   = advance(C * 3 * C);
-        lw.c_attn_b   = advance(3 * C);
-        lw.c_proj_w   = advance(C * C);
+        lw.c_attn_w   = advance(C * 3 * C_local);
+        lw.c_attn_b   = advance(3 * C_local);
+        lw.c_proj_w   = advance(C_local * C);
         lw.c_proj_b   = advance(C);
         lw.ln_2_w     = advance(C);
         lw.ln_2_b     = advance(C);
-        lw.mlp_fc_w   = advance(C * FF);
-        lw.mlp_fc_b   = advance(FF);
-        lw.mlp_proj_w = advance(FF * C);
+        lw.mlp_fc_w   = advance(C * FF_local);
+        lw.mlp_fc_b   = advance(FF_local);
+        lw.mlp_proj_w = advance(FF_local * C);
         lw.mlp_proj_b = advance(C);
     }
     weights_.ln_f_w = advance(C);

@@ -25,7 +25,7 @@ KERNEL_SRCS = \
 MODEL_SRCS = \
 	src/gpt2.cu
 
-.PHONY: all gpt2 run test_kernels test_sampling test_nccl run_tests clean
+.PHONY: all gpt2 run test_kernels test_sampling test_nccl test_sharding run_tests clean
 
 all: gpt2
 
@@ -57,15 +57,23 @@ $(BUILD_DIR)/test_nccl: tests/test_nccl.cu include/cuda_utils.cuh include/tp_run
 		tests/test_nccl.cu \
 		$(LDFLAGS) -o $@
 
+$(BUILD_DIR)/test_sharding: $(KERNEL_SRCS) $(MODEL_SRCS) tests/test_sharding.cu $(HEADERS) | $(BUILD_DIR)
+	$(NVCC) $(CXXFLAGS) -arch=$(ARCH) $(INCLUDES) \
+		$(KERNEL_SRCS) $(MODEL_SRCS) tests/test_sharding.cu \
+		$(LDFLAGS) -o $@
+
 test_kernels: $(BUILD_DIR)/test_kernels
 
 test_sampling: $(BUILD_DIR)/test_sampling
 
 test_nccl: $(BUILD_DIR)/test_nccl
 
-run_tests: test_kernels test_sampling
+test_sharding: $(BUILD_DIR)/test_sharding
+
+run_tests: test_kernels test_sampling test_sharding
 	./$(BUILD_DIR)/test_kernels
 	./$(BUILD_DIR)/test_sampling
+	./$(BUILD_DIR)/test_sharding
 
 clean:
 	rm -rf $(BUILD_DIR)

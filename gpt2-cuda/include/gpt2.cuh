@@ -59,19 +59,29 @@ struct TPConfig {
 };
 
 struct LayerWeights {
-    float* ln_1_w = nullptr;      // [C]
-    float* ln_1_b = nullptr;      // [C]
-    float* c_attn_w = nullptr;    // [C, 3*C]
-    float* c_attn_b = nullptr;    // [3*C]
-    float* c_proj_w = nullptr;    // [C, C]
-    float* c_proj_b = nullptr;    // [C]
-    float* ln_2_w = nullptr;      // [C]
-    float* ln_2_b = nullptr;      // [C]
-    float* mlp_fc_w = nullptr;    // [C, 4*C]
-    float* mlp_fc_b = nullptr;    // [4*C]
-    float* mlp_proj_w = nullptr;  // [4*C, C]
-    float* mlp_proj_b = nullptr;  // [C]
+    float* ln_1_w = nullptr;      // [C] (replicated)
+    float* ln_1_b = nullptr;      // [C] (replicated)
+    float* c_attn_w = nullptr;    // [C, 3*C_local] (column-sharded Q, K, V)
+    float* c_attn_b = nullptr;    // [3*C_local] (column-sharded Q, K, V)
+    float* c_proj_w = nullptr;    // [C_local, C] (row-sharded)
+    float* c_proj_b = nullptr;    // [C] (replicated)
+    float* ln_2_w = nullptr;      // [C] (replicated)
+    float* ln_2_b = nullptr;      // [C] (replicated)
+    float* mlp_fc_w = nullptr;    // [C, FF_local] (column-sharded)
+    float* mlp_fc_b = nullptr;    // [FF_local] (column-sharded)
+    float* mlp_proj_w = nullptr;  // [FF_local, C] (row-sharded)
+    float* mlp_proj_b = nullptr;  // [C] (replicated)
 };
+
+// Host-side weight sizing, reading, and TP sharding helpers.
+size_t gpt2_full_weight_floats(const GPT2Config& cfg);
+size_t gpt2_sharded_weight_floats(const GPT2Config& cfg, int world_size);
+std::vector<float> gpt2_read_weights_file(const std::string& weights_path,
+                                          const GPT2Config& cfg);
+std::vector<float> gpt2_shard_weights_host(const std::vector<float>& full_weights,
+                                           const GPT2Config& cfg,
+                                           int rank,
+                                           int world_size);
 
 struct GPT2Weights {
     float* raw_buffer = nullptr;  // Single contiguous GPU allocation
@@ -121,6 +131,13 @@ public:
               const GPT2Config& config = GPT2Config{},
               const TPConfig& tp = TPConfig{});
 
+    // Initialize from pre-loaded host FP32 weights (avoids re-reading disk per GPU rank).
+    void init_from_host(const std::vector<float>& host_full_weights,
+                        int max_batch_size = 1,
+                        int max_seq_len = 1024,
+                        const GPT2Config& config = GPT2Config{},
+                        const TPConfig& tp = TPConfig{});
+
     // Full forward pass without KV cache.
     // d_tokens: [B, S] int32 on device
     // d_last_logits: [B, V] float32 on device (if nullptr, uses internal workspace logits)
@@ -153,7 +170,7 @@ public:
     const float* ln_f_out_device() const { return ws_.ln_out; }
 
 private:
-    void load_weights(const std::string& weights_path);
+    void load_weights(const std::vector<float>& host_full_weights);
     void allocate_workspace(int max_B, int max_S);
     void free_all();
 
